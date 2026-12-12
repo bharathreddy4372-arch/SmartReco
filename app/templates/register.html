@@ -1,0 +1,16 @@
+{% extends "base.html" %} {% block content %}
+<div class="auth-panel animate-fadein">
+  <h2>Create your SmartReco account</h2>
+  <p>Start building your AI learning journey.</p>
+  <form id="register-form" class="auth-form">
+    <label>Full name</label>
+    <input type="text" name="full_name" required />
+    <label>Email</label>
+    <input type="email" name="email" required />
+    <label>Password</label>
+    <input type="password" name="password" required />
+    <button type="submit" class="button primary">Create account</button>
+  </form>
+  <p class="auth-foot">Already have an account? <a href="/login">Sign in</a></p>
+</div>
+{% endblock %}

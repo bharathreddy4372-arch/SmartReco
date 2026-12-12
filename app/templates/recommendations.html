@@ -1,0 +1,31 @@
+{% extends "base.html" %} {% block content %}
+<div class="panel animate-fadein">
+  <div class="panel-header">
+    <h2>Recommendation History</h2>
+    <span>Track your AI learning path</span>
+  </div>
+  <div class="timeline">
+    {% for rec in recommendations %}
+    <div class="timeline-item animate-slideleft">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3>{{ rec.learning_goal or "AI recommendation" }}</h3>
+        <p>
+          {{ rec.reason or "Generated from behavior, intent, and semantic
+          retrieval." }}
+        </p>
+        <div class="timeline-meta">
+          {{ rec.created_at.strftime('%b %d, %Y') }} • Confidence {{
+          "%.0f"|format(rec.confidence_score * 100) }}%
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      No history yet. Begin browsing products to start generating
+      recommendations.
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

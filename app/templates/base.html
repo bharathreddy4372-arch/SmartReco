@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartReco | {{ title if title else "AI Recommendation" }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">SmartReco</div>
+        <nav class="nav-menu">
+          <a href="/dashboard" class="nav-link">Dashboard</a>
+          <a href="/products" class="nav-link">Marketplace</a>
+          <a href="/recommendations" class="nav-link">My Recommendations</a>
+        </nav>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-title">{{ title if title else "SmartReco" }}</div>
+          <div class="topbar-user">
+            Welcome, {{ user.full_name or user.email }}
+          </div>
+        </header>
+        <section class="page-body">{% block content %}{% endblock %}</section>
+      </main>
+    </div>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+{% extends "base.html" %} {% block content %}
+<div class="hero-card animate-fadein">
+  <div class="hero-copy">
+    <p class="eyebrow">Behavioral AI recommendations</p>
+    <h1>Discover what you should learn next.</h1>
+    <p class="hero-text">
+      SmartReco watches your browsing and search behavior, then delivers
+      personalized course recommendations with a persuasive narrative and
+      confidence score.
+    </p>
+  </div>
+  <div class="hero-summary">
+    <div class="summary-card">
+      <h2>Today</h2>
+      <p>4 new recommendations.</p>
+    </div>
+    <div class="summary-card">
+      <h2>Engagement</h2>
+      <p>7 product interactions.</p>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <section class="panel animate-slideup">
+    <div class="panel-header">
+      <h2>Recommended for you</h2>
+      <span>AI-driven picks</span>
+    </div>
+    <div class="card-list">
+      {% for rec in recommendations %}
+      <article class="card recommendation-card">
+        <div class="card-head">
+          <h3>{{ rec.learning_goal or "Learning roadmap" }}</h3>
+          <span class="badge"
+            >Confidence {{ "%.0f"|format(rec.confidence_score * 100) }}%</span
+          >
+        </div>
+        <p>
+          {{ rec.narrative[:220] }}{% if rec.narrative|length > 220 %}...{%
+          endif %}
+        </p>
+        <div class="card-meta">
+          Updated {{ rec.updated_at.strftime('%b %d, %Y') }}
+        </div>
+      </article>
+      {% else %}
+      <div class="empty-state">
+        No recommendations yet. Start exploring products to generate your first
+        AI recommendation.
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="panel animate-slideup delay-100">
+    <div class="panel-header">
+      <h2>Trending products</h2>
+      <span>Popular learning paths</span>
+    </div>
+    <div class="card-list">
+      {% for product in products %}
+      <article class="card product-card">
+        <h3>{{ product.title }}</h3>
+        <p>
+          {{ product.description[:120] }}{% if product.description|length > 120
+          %}...{% endif %}
+        </p>
+        <div class="tag-row">
+          <span class="tag">{{ product.category }}</span>
+          <span class="tag">{{ product.difficulty }}</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
